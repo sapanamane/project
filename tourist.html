@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Historical Places of Maharashtra</title>
+<div id="welcomeScreen">
+    <div class="welcome-content">
+      <div class="emoji">🙏</div>
+      <h1>Welcome to Maharashtra Heritage</h1>
+      <p>Discover the timeless beauty of forts, temples, caves, and museums.</p>
+      <button id="exploreBtn">Explore</button>
+    </div>
+  </div>
+  
+<style>
+  /* Reset & base styles */
+  /* Welcome screen */
+#welcomeScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom right, #ead9c4, #e4cba1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  flex-direction: column;
+  transition: opacity 1s ease;
+}
+
+.welcome-content {
+  text-align: center;
+  animation: fadeInUp 1s ease forwards;
+}
+
+.welcome-content .emoji {
+  font-size: 5rem;
+  animation: pulse 2s infinite;
+}
+
+.welcome-content h1 {
+  font-size: 2.5rem;
+  margin: 20px 0 10px;
+  color: #333;
+}
+
+.welcome-content p {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+#welcomeScreen button#exploreBtn {
+  padding: 12px 24px;
+  font-size: 1rem;
+  background-color: #ff9933;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#welcomeScreen button#exploreBtn:hover {
+  background-color: #e67e22;
+}
+
+/* Animation effects */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; padding: 0;
+    background-color: #f9f6f1;
+    color: #222;
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(to right, #4a2c2a, #8b0000);
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0 0 0.2rem 0;
+    font-weight: 700;
+  }
+  header p {
+    margin: 0;
+    font-style: italic;
+    font-weight: 400;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    background-color: #e0a800;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  }
+  nav a {
+    color: #111;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.25rem 0.75rem;
+    border-radius: 5px;
+    background-color: #fff4b3;
+    transition: background-color 0.3s ease;
+  }
+  nav a:hover,
+  nav a:focus {
+    background-color: #dab843;
+  }
+
+  .controls {
+    max-width: 900px;
+    margin: 1rem auto 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .controls input[type="search"],
+  .controls select {
+    font-size: 1rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid pink;
+    border-radius: 6px;
+    outline-offset: 2px;
+    min-width: 220px;
+    max-width: 300px;
+  }
+  .controls input[type="search"]::placeholder {
+    font-style: italic;
+    color: #666;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 0 1rem;
+  }
+  section.place {
+    background-color: #fff;
+    margin-bottom: 3rem;
+    padding: 1.5rem 1.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    opacity: 0;
+    transform: translateY(25px);
+    transition: all 0.7s ease;
+  }
+  section.place.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  section.place h2 {
+    color: #800000;
+    margin-top: 0;
+    font-weight: 700;
+  }
+  section.place img {
+    width: 50%;
+    max-height: 200;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+  }
+  section.place img:hover {
+    transform: scale(1.05);
+  }
+  section.place p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  .map {
+    width: 50%;
+    height: 200;
+    border: 0;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  .restaurants {
+    font-size: 0.95rem;
+  }
+  .restaurants strong {
+    color: #4a2c2a;
+  }
+  .restaurants ul {
+    padding-left: 1.25rem;
+    margin: 0.25rem 0 0 0;
+  }
+  .restaurants li {
+    margin-bottom: 0.3rem;
+  }
+  footer {
+    background: #4a2c2a;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+
+  /* No results message style */
+  #noResultsMsg {
+    display: none;
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1.5rem 2rem;
+    background-color: #ffdddd;
+    color: #900;
+    font-weight: 600;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(255,0,0,0.15);
+  }
+
+  @media (max-width: 600px) {
+    nav {
+      justify-content: space-around;
+    }
+    .controls {
+      flex-direction: column;
+      align-items: center;
+    }
+    .controls input[type="search"],
+    .controls select {
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Explore Historical Places in Maharashtra</h1>
+  <p>Discover timeless heritage, plan your journey, and savor local cuisine</p>
+</header>
+
+<nav id="placeNav">
+  <a href="#ajanta">Ajanta Caves</a>
+  <a href="#ellora">Ellora Caves</a>
+  <a href="#gateway">Gateway of India</a>
+  <a href="#shaniwar">Shaniwar Wada</a>
+  <a href="#raigad">Raigad Fort</a>
+  <a href="#purandar">Purandar Fort</a>
+  <a href="#torna">Torna Fort</a>
+  <a href="#lohadgad">Lohagad Fort</a>
+  <a href="#trimbakeshwar">Trimbakeshwar Temple</a>
+  <a href="#shirdi">Shirdi Sai Baba Temple</a>
+  <a href="#chhatrapati-shivaji-mahalaya">Chhatrapati Shivaji Museum</a>
+</nav>
+
+<div class="controls" aria-label="Search and filter controls">
+  <input type="search" id="searchInput" placeholder="Search historical places..." aria-label="Search historical places" />
+  <select id="filterSelect" aria-label="Filter by category">
+    <option value="all">All Categories</option>
+    <option value="fort">Fort</option>
+    <option value="cave">Cave</option>
+    <option value="temple">Temple</option>
+    <option value="museum">Museum</option>
+  </select>
+</div>
+
+<main id="placesContainer">
+
+  <!-- Ajanta Caves -->
+  <section class="place cave" id="ajanta" tabindex="0">
+    <h2>Ajanta Caves</h2>
+    <img src="https://www.trawell.in/admin/images/upload/467348353Ajanta_Cave26_Main.jpg" alt="Ajanta Caves" loading="lazy" width="200" length="100"/>
+    <p>
+      The Ajanta Caves, carved into a horseshoe-shaped cliff in the 2nd century BCE, are a UNESCO World Heritage Site renowned for their exquisite murals, sculptures, and chaitya halls. These 30 caves represent early Buddhist architecture and artistic brilliance.
+      The Ajanta Caves, located near Aurangabad in Maharashtra, are a remarkable collection of 30 rock-cut Buddhist monuments carved into a horseshoe-shaped cliff along the Waghora River. Dating back to between the 2nd century BCE and the 6th century CE, these caves were used as monasteries (viharas) and prayer halls (chaityas) by Buddhist monks. They are globally renowned for their intricate sculptures and stunning murals that depict scenes from the life of the Buddha, Jataka tales, and other Buddhist themes. The artwork inside the caves showcases the advanced skill of ancient Indian artists and is considered among the finest examples of Indian wall painting. Designated a UNESCO World Heritage Site in 1983, Ajanta is not only a symbol of India’s rich cultural heritage but also a major tourist attraction. The site is best visited between November and February when the weather is pleasant, and it is located approximately 100 kilometers from the city of Aurangabad.
+    </p>
+    <iframe class="map" src="https://maps.google.com/maps?q=20.553417,75.700472&z=15&output=embed" loading="lazy" title="Map showing location of Ajanta Caves"></iframe>
+    <div class="restaurants">
+      <strong>Nearby Restaurants:</strong>
+      <ul>
+        <li>MTDC Foothill Restaurant – Local Indian cuisine.</li>
+        <li>Agrawals Restaurant – Vegetarian Maharashtrian food.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Ellora Caves -->
+  <section class="place cave" id="ellora" tabindex="0">
+    <h2>Ellora Caves</h2>
+    <img src="https://phenomenalworld.in/wp-content/uploads/2014/08/E-ellora-caves-maharashtrasculpturerockskillancientarchitecturewednesdayabcwordlesspraveenkarnatakabangalorethroo-da-looking-glass.jpg" alt="Ellora Caves" loading="lazy" widht="80" length="100"/>
+    <p>
+      The Ellora Caves comprise 34 monasteries and temples carved from the 6th to 10th centuries, showcasing Buddhism, Hinduism, and Jainism coexistence. The Kailasa temple, carved from a single rock, is a marvel of ancient Indian engineering.
+      The Ellora Caves, located near Aurangabad in Maharashtra, are a spectacular complex of rock-cut temples and monasteries carved into the Charanandri hills. This UNESCO World Heritage Site features 34 caves dating from the 6th to the 10th century CE, representing a harmonious blend of three major religions of ancient India: Buddhism, Hinduism, and Jainism. The most famous structure at Ellora is the magnificent Kailasa Temple (Cave 16), an enormous monolithic temple dedicated to Lord Shiva, carved from a single rock and renowned for its architectural brilliance and intricate sculptures. The Buddhist caves include monasteries with meditation halls, while the Jain caves are noted for their detailed carvings and ornate pillars. Ellora stands as a symbol of religious tolerance and artistic excellence in ancient India, attracting history enthusiasts, pilgrims, and tourists from around the world. It is best visited during the cooler months from November to February and lies about 30 kilometers from Aurangabad.
+    </p>
+    <iframe class="map" src="https://maps.google.com/maps?q=20.026667,75.177222&z=15&output=embed" loading="lazy" title="Map showing location of Ellora Caves"></iframe>
+    <div class="restaurants">
+      <strong>Nearby Restaurants:</strong>
+      <ul>
+        <li>Kailash Hotel Restaurant – Multi-cuisine options.</li>
+        <li>Hotel Siddharth – Indian and Continental dishes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Gateway of India -->
+  <section class="place other" id="gateway" tabindex="0">
+    <h2>Gateway of India</h2>
+    <img src="https://images.ctfassets.net/bth3mlrehms2/7EHJ5i9cWqpMgsai0X8sH7/7e2fd8b60f794c384d4e56d041831fbf/Indien_Mumbai_Gateway_of_India.jpg?w=1920&h=1080&fl=progressive&q=50&fm=jpg" alt="Gateway of India" loading="lazy" widht="80" lenght="100" />
+    <p>
+      Built during the British Raj, the Gateway of India is Mumbai’s iconic monument facing the Arabian Sea. It was the ceremonial entrance for Viceroys and a historic landmark of Maharashtra.
+      The Gateway of India, located on the waterfront in Mumbai, Maharashtra, is one of the city's most iconic landmarks and a symbol of colonial history. Built in 1924, it commemorates the visit of King George V and Queen Mary to India in 1911. The grand archway, designed in Indo-Saracenic style with elements of Hindu and Muslim architecture, stands at 85 feet tall and faces the Arabian Sea. Originally intended as a ceremonial entrance for British Viceroys and dignitaries, it later became a symbolic site of British departure when the last British troops left India through this gate in 1948. Today, the Gateway of India is a major tourist attraction, often bustling with visitors, photographers, and street vendors, and it serves as a starting point for boat rides to Elephanta Caves. It's especially picturesque at sunrise and sunset, offering beautiful views of the sea and the nearby Taj Mahal Palace Hotel.
+    </p>
+    <iframe class="map" src="https://maps.google.com/maps?q=18.9220,72.8347&z=15&output=embed" loading="lazy" title="Map showing location of Gateway of India"></iframe>
+    <div class="restaurants">
+      <strong>Nearby Restaurants:</strong>
+      <ul>
+        <li>Leopold Cafe – Famous cafe with diverse menu.</li>
+        <li>Cafe Mondegar – Iconic cafe and bar.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Shaniwar Wada -->
+  <section class="place fort" id="shaniwar" tabindex="0">
+    <h2>Shaniwar Wada</h2>
+    <img src="https://tse4.mm.bing.net/th?id=OIP.Ai3rbSl7wC2PTUDqOXSwKwHaDt&pid=Api&P=0&h=220" alt="Shaniwar Wada" loading="lazy" />
+    <p>
+      Shaniwar Wada was the seat of the Peshwas in Pune, built in 1732. Though much of it was destroyed by fire, its remaining walls and gates reflect Maratha history and architecture.
+      Shaniwar Wada is a historic fortification located in the heart of Pune, Maharashtra. Built in 1732 by Peshwa Baji Rao I, it served as the seat of the powerful Peshwas of the Maratha Empire. Originally constructed as a grand palace, Shaniwar Wada was known for its impressive architecture, beautiful gardens, and ornate fountains. The main entrance, known as the Delhi Darwaza, is a massive gate designed to withstand enemy attacks. Although much of the fort was destroyed in a fire in 1828, the surviving structures and ruins still reflect its former grandeur. Shaniwar Wada is also shrouded in legends and is considered one of the most haunted places in India, with stories of paranormal activity adding to its mystique. Today, it is a popular tourist attraction and historical site, offering a glimpse into the Maratha legacy and Pune’s rich cultural past.
+    </p>
+    <iframe class="map" src="https://maps.google.com/maps?q=18.5204,73.8567&z=15&output=embed" loading="lazy" title="Map showing location of Shaniwar Wada"></iframe>
+    <div class="restaurants">
+      <strong>Nearby Restaurants:</strong>
+      <ul>
+        <li>Vaishali – Famous for South Indian snacks.</li>
+        <li>Kalyan Rooftop – Traditional Maharashtrian cuisine.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Raigad Fort -->
+  <section class="place fort" id="raigad" tabindex="0">
+    <h2>Raigad Fort</h2>
+    <img src="https://www.discovermh.com/wp-content/uploads/2020/07/rajgad-fort.jpg" alt="Raigad Fort" loading="lazy" />
+    <p>
+      Raigad Fort served as the capital of Shivaji Maharaj’s empire. Situated atop a hill, the fort offers panoramic views and showcases Maratha military architecture and history.
+      Raigad Fort, located in the Sahyadri mountain range of Maharashtra, is a historically significant hill fort that served as the capital of Chhatrapati Shivaji Maharaj’s Maratha Empire in the 17th century. Perched at about 2,700 feet above sea level, the fort is known for its strategic design, steep cliffs, and panoramic views of the surrounding landscape. It was here that Shivaji was coronated as Chhatrapati in 1674, marking the beginning of the Maratha rule. The fort complex includes the royal palace, Queen’s quarters, the Nagarkhana Darwaja, and the Samadhi (memorial) of Shivaji Maharaj. Visitors can reach the fort either by trekking up approximately 1,700 steps or by using a ropeway that offers a scenic ascent. Raigad Fort is not just a symbol of Maratha pride and valor but also a popular destination for history lovers and trekkers. The best time to visit is during the monsoon and winter seasons, when the surrounding hills are lush and the weather is pleasant.
+    </p>
+    <iframe class="map" src="https://maps.google.com/maps?q=18.2277,73.4176&z=15&output=embed" loading="lazy" title="Map showing location of Raigad Fort"></iframe>
+    <div class="restaurants">
+      <strong>Nearby Restaurants:</strong>
+      <ul>
+        <li>MTDC Restaurant – Traditional Maharashtrian cuisine.</li>
+        <li>Hotel Shreyas – Local snacks and meals.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Purandar Fort -->
+  <section class="place fort" id="purandar" tabindex="0">
+    <h2>Purandar Fort</h2>
+    <img src="https://punetouristplaces.com/wp-content/uploads/2023/06/Purandar-Fort-Pune-Tourist-Places.jpg" alt="Purandar Fort" loading="lazy" />
+    <p>
+      Purandar Fort, near Pune, is famous for its association with Shivaji Maharaj. The fort is surrounded by rugged hills and offers trekking opportunities and historical insights.
+      Purandar Fort, located about 50 kilometers southeast of Pune in Maharashtra, is a historic hill fort standing at around 4,472 feet above sea level. It holds great significance in Maratha history as the birthplace of Chhatrapati Sambhaji Maharaj, the son of Chhatrapati Shivaji Maharaj. The fort played a strategic role in various battles and was an important military base during the Maratha Empire. It features two main sections—Purandar on the higher level and Vajragad on the lower. The fort complex includes temples, bastions, and old structures that reflect its historical importance. It was also the site of the Treaty of Purandar between Shivaji Maharaj and the Mughal general Jai Singh in 1665. Surrounded by scenic views and lush greenery, Purandar Fort is a favorite destination for history enthusiasts and trekkers, especially during the monsoon and winter seasons.
+    </p>
+    <iframe class="map" src="https://maps.google.com/maps?q=18.3934,73.9404&z=15&output=embed" loading="lazy" title="Map showing location of Purandar Fort"></iframe>
+    <div class="restaurants">
+      <strong>Nearby Restaurants:</strong>
+      <ul>
+        <li>Hotel Sai Niwas – Traditional Maharashtrian meals.</li>
+        <li>Ambika Food Corner – Local snacks and refreshments.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Torna Fort -->
+  <section class="place fort" id="torna" tabindex="0">
+    <h2>Torna Fort</h2>
+    <img src="https://im.whatshot.in/img/2019/Jul/zunzar-machi-at-torna-cropped-1562140230.jpg" alt="Torna Fort" loading="lazy" />
+    <p>
+      Torna Fort is the first fort captured by Shivaji Maharaj and is the highest fort in Pune district. It’s known for its rugged terrain, historical significance, and trekking trails.
+      Torna Fort, also known as Prachandagad, is a historically significant hill fort located about 50 kilometers southwest of Pune, Maharashtra. It is the highest fort in the Pune district, standing at an elevation of approximately 4,603 feet (1,403 meters). Torna holds a special place in Maratha history as it was the first fort captured by Chhatrapati Shivaji Maharaj in 1643 at the young age of 16, marking the beginning of the Maratha Empire.
+
+      The fort is known for its massive size, hence the name "Prachandagad" (meaning "massive fort"), and features impressive bastions, ancient temples, and ruins of old structures. Key spots include the Zunjar Machi and Budhla Machi, which offer breathtaking views of the surrounding Sahyadri ranges. Due to its elevation and challenging terrain, it is a popular destination for trekking enthusiasts, especially during the monsoon and winter seasons when the fort is surrounded by lush greenery and misty landscapes. Torna Fort is not only a symbol of Shivaji Maharaj's early ambition but also a great mix of natural beauty and historical depth.
+    </p>
+    <iframe class="map" src="https://maps.google.com/maps?q=18.2329,73.5685&z=15&output=embed" loading="lazy" title="Map showing location of Torna Fort"></iframe>
+    <div class="restaurants">
+      <strong>Nearby Restaurants:</strong>
+      <ul>
+        <li>Hotel Yashoda – Local cuisine and refreshments.</li>
+        <li>Gajanan Bhojanalaya – Maharashtrian thali.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Lohagad Fort -->
+  <section class="place fort" id="lohadgad" tabindex="0">
+    <h2>Lohagad Fort</h2>
+    <img src="https://tse2.mm.bing.net/th?id=OIP.uda6K_QWCLdspj_ncV7eAAHaEK&pid=Api&P=0&h=220" alt="Lohagad Fort" loading="lazy" />
+    <p>
+      Lohagad Fort near Lonavala is famous for its impressive fortified walls and stronghold. It’s a popular trekking destination with beautiful monsoon views and historical gates.
+      Lohagad Fort, meaning “Iron Fort,” is a majestic hill fort located near Lonavala in Maharashtra, about 52 kilometers from Pune. Perched at an elevation of around 3,400 feet (1,036 meters), it served as a strategic military base during various reigns, including the Marathas, Mughals, and Satavahanas. The fort was famously captured by Chhatrapati Shivaji Maharaj in 1648 and later used to store his treasury after the successful conquest of Khandala.
+
+      Lohagad is known for its strong fortifications, massive stone gates, and the stunning Vinchukata (Scorpion’s Tail) — a long, narrow spur that extends from the main fort and offers panoramic views of the surrounding valleys and the Pavana Lake. The trek to Lohagad is relatively easy, making it a favorite among beginner trekkers and monsoon travelers. During the rainy season, the entire region is covered in lush greenery, waterfalls, and mist, enhancing its natural charm. Lohagad Fort is not just a historical monument but also a serene escape into nature and history for visitors of all ages.
+    </p>
+    <iframe class="map" src="https://maps.google.com/maps?q=18.7544,73.4129&z=15&output=embed" loading="lazy" title="Map showing location of Lohagad Fort"></iframe>
+    <div class="restaurants">
+      <strong>Nearby Restaurants:</strong>
+      <ul>
+        <li>Green Valley Restaurant – Local and multi-cuisine dishes.</li>
+        <li>Punjabi Tadka – North Indian favorites.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Trimbakeshwar Temple -->
+  <section class="place temple" id="trimbakeshwar" tabindex="0">
+    <h2>Trimbakeshwar Temple</h2>
+    <img src="https://www.travellersofindia.com/wp-content/uploads/2022/11/trimbakeshwar-temple-nashik-travellersofindia.jpg" alt="Trimbakeshwar Temple" loading="lazy" />
+    <p>
+      Trimbakeshwar Temple is one of the twelve Jyotirlingas dedicated to Lord Shiva, located near Nashik. It’s an important pilgrimage site surrounded by the Brahmagiri hills.
+      Trimbakeshwar Temple, located in the town of Trimbak near Nashik, Maharashtra, is one of the twelve Jyotirlingas of Lord Shiva and holds immense religious significance in Hinduism. Situated at the source of the sacred Godavari River and nestled in the Brahmagiri Hills, the temple is an important pilgrimage destination and is especially revered for its unique Jyotirlinga, which features three faces representing Brahma, Vishnu, and Shiva—a rarity among Shiva temples.
+
+      The temple was constructed in the 18th century by Peshwa Nana Saheb and is known for its black stone architecture, elegant sculptures, and intricate carvings that reflect classic Hemadpanthi style. Trimbakeshwar is also a key site for performing various Hindu rituals and ceremonies, particularly those related to ancestors and the last rites (Shraddha rituals).
+      
+      The town and temple come alive during the Mahashivratri festival and the Kumbh Mela, which is held every 12 years in Nashik. Surrounded by scenic hills and natural beauty, Trimbakeshwar offers both a spiritual and serene experience to devotees and tourists alike.
+    </p>
+    <iframe class="map" src="https://maps.google.com/maps?q=19.9399,73.4701&z=15&output=embed" loading="lazy" title="Map showing location of Trimbakeshwar Temple"></iframe>
+    <div class="restaurants">
+      <strong>Nearby Restaurants:</strong>
+      <ul>
+        <li>Hotel Vaibhav – Local vegetarian meals.</li>
+        <li>Food Plaza – Variety of snacks and drinks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Shirdi Sai Baba Temple -->
+  <section class="place temple" id="shirdi" tabindex="0">
+    <h2>Shirdi Sai Baba Temple</h2>
+    <img src="https://www.srishirdisaibabatemple.com/wp-content/uploads/2022/04/Samadhi-Mandir-Sai-Baba-Photo-118-scaled.jpg" alt="Shirdi Sai Baba Temple" loading="lazy" />
+    <p>
+      The Sai Baba Temple in Shirdi is a famous pilgrimage site attracting millions of devotees yearly. It honors the revered saint Sai Baba and offers spiritual solace and festivals.
+    </p>
+    <iframe class="map" src="https://maps.google.com/maps?q=19.7643,74.4774&z=15&output=embed" loading="lazy" title="Map showing location of Shirdi Sai Baba Temple"></iframe>
+    <div class="restaurants">
+      <strong>Nearby Restaurants:</strong>
+      <ul>
+        <li>Hotel Sai International – Vegetarian and local cuisine.</li>
+        <li>Greenland Restaurant – Snacks and sweets.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Chhatrapati Shivaji Museum -->
+  <section class="place museum" id="chhatrapati-shivaji-mahalaya" tabindex="0">
+    <h2>Chhatrapati Shivaji Maharaj Vastu Sangrahalaya</h2>
+    <img src="https://thumbs.dreamstime.com/b/chhatrapati-shivaji-maharaj-vastu-sangrahalaya-formerly-prince-wales-museum-western-india-mumbai-india-museum-collection-122624345.jpg" alt="Chhatrapati Shivaji Maharaj Museum" loading="lazy" />
+    <p>
+      Formerly known as the Prince of Wales Museum, this museum in Mumbai showcases a vast collection of art, archaeology, and natural history, preserving Maharashtra’s rich cultural heritage.
+    </p>
+    <iframe class="map" src="https://maps.google.com/maps?q=18.9339,72.8337&z=15&output=embed" loading="lazy" title="Map showing location of Chhatrapati Shivaji Maharaj Museum"></iframe>
+    <div class="restaurants">
+      <strong>Nearby Restaurants:</strong>
+      <ul>
+        <li>Kala Ghoda Cafe – Coffee and snacks.</li>
+        <li>Trishna – Seafood and Indian dishes.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<div id="noResultsMsg" role="alert" aria-live="assertive">
+  Sorry, no historical places matched your search/filter. Please try different keywords or filters.
+</div>
+
+<footer>
+  <p>&copy; 2025 Maharashtra Heritage Travels. All Rights Reserved.</p>
+</footer>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const filterSelect = document.getElementById('filterSelect');
+  const places = document.querySelectorAll('section.place');
+  const navLinks = document.querySelectorAll('nav a');
+  const noResultsMsg = document.getElementById('noResultsMsg');
+
+  function filterPlaces() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const filterValue = filterSelect.value;
+
+    let visibleCount = 0;
+
+    places.forEach(place => {
+      const name = place.querySelector('h2').textContent.toLowerCase();
+      const desc = place.querySelector('p').textContent.toLowerCase();
+      const category = place.classList.contains('fort') ? 'fort' :
+                       place.classList.contains('temple') ? 'temple' :
+                       place.classList.contains('museum') ? 'museum' :
+                       place.classList.contains('cave') ? 'cave' : 'other';
+
+      const matchesSearch = name.includes(searchTerm) || desc.includes(searchTerm);
+      const matchesFilter = filterValue === 'all' || filterValue === category;
+
+      if (matchesSearch && matchesFilter) {
+        place.style.display = 'block';
+        visibleCount++;
+      } else {
+        place.style.display = 'none';
+      }
+    });
+
+    // Show or hide no results message
+    if (visibleCount === 0) {
+      noResultsMsg.style.display = 'block';
+    } else {
+      noResultsMsg.style.display = 'none';
+    }
+
+    // Update nav links visibility
+    navLinks.forEach(link => {
+      const targetId = link.getAttribute('href').substring(1);
+      const targetPlace = document.getElementById(targetId);
+      if (targetPlace && targetPlace.style.display !== 'none') {
+        link.style.display = 'inline-block';
+      } else {
+        link.style.display = 'none';
+      }
+    });
+  }
+
+  searchInput.addEventListener('input', filterPlaces);
+  filterSelect.addEventListener('change', filterPlaces);
+
+  // Animate places on load
+  window.addEventListener('load', () => {
+    places.forEach((place, idx) => {
+      setTimeout(() => {
+        place.classList.add('visible');
+      }, idx * 150);
+    });
+  });
+</script>
+<script>
+    document.getElementById('exploreBtn').addEventListener('click', function () {
+      const welcome = document.getElementById('welcomeScreen');
+      welcome.style.opacity = '0';
+      setTimeout(() => {
+        welcome.style.display = 'none';
+      }, 1000); // matches CSS transition duration
+    });
+  </script>
+  
+
+</body>
+</html>
